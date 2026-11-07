@@ -10,9 +10,11 @@ Claude Code runs from the VS Code extension (`anthropic.claude-code`, in
 extension. It reads the same `~/.claude/settings.json` and `~/.claude.json` a
 CLI would.
 
-A terminal `claude` is optional and not managed by this repo. If you want mise
-to own one, add `claude-code = "latest"` to `[tools]` in
-`config/mise/config.toml`; otherwise install it with Claude's own installer.
+The terminal `claude` is installed from the `claude-code` cask on macOS and
+the `Anthropic.ClaudeCode` winget package on Windows, both declared in
+`[bootstrap.packages]`; `mise bootstrap` owns it. The VS Code extension is
+separate. The cask is the vendor's official installer, so the CLI stays off
+`[tools]`.
 
 ## What's managed
 

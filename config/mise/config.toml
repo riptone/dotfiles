@@ -21,13 +21,18 @@ neovim = "latest"        # LazyVim IDE (config/nvim); opencode stays the agent
 "brew-cask:visual-studio-code" = { os = "macos" }
 "brew-cask:brave-browser" = { os = "macos" }
 "brew-cask:ghostty" = { os = "macos" }
+"brew-cask:claude-code" = { os = "macos" }  # terminal CLI; the VS Code extension is separate
 "brew-cask:font-jetbrains-mono-nerd-font" = { os = "macos" }
 "brew-cask:hiddenbar" = { os = "macos" }
+# OrbStack auto-updates itself. Uncomment to let mise own it; commented out
+# keeps it out of `apply` without forgetting the package.
+# "brew-cask:orbstack" = { os = "macos" }
 
 "winget:Git.Git" = { os = "windows" }
 "winget:Microsoft.PowerShell" = { os = "windows" }
 "winget:Microsoft.VisualStudioCode" = { os = "windows" }
 "winget:Brave.Brave" = { os = "windows" }
+"winget:Anthropic.ClaudeCode" = { os = "windows" }
 "winget:wez.wezterm" = { os = "windows" }
 "winget:DEVCOM.JetBrainsMonoNerdFont" = { os = "windows" }
 
@@ -68,6 +73,10 @@ run = """
   killall Dock Finder 2>/dev/null || true
   {% endif %}
 """
+
+[settings]
+# Keep the install but hide nvim from PATH; remove this line to use it again.
+disable_tools = ["neovim"]
 
 [settings.npm]
 package_manager = "pnpm"

@@ -9,7 +9,6 @@
       "icon": "home",
       "extensions": [
         "aaron-bond.better-comments",
-        "anthropic.claude-code",
         "biomejs.biome",
         "bruno-api-client.bruno",
         "dbcode.dbcode",
@@ -27,7 +26,6 @@
         "pkief.material-icon-theme",
         "ritwickdey.liveserver",
         "svelte.svelte-vscode",
-        "tamasfe.even-better-toml",
         "tomoki1207.pdf",
         "usernamehw.errorlens",
         "vitest.explorer"
@@ -41,7 +39,6 @@
       "extensions": [
         "aaron-bond.better-comments",
         "angular.ng-template",
-        "anthropic.claude-code",
         "biomejs.biome",
         "bruno-api-client.bruno",
         "dbcode.dbcode",

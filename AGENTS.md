@@ -32,6 +32,8 @@ docs/                      the longer explanations
 - **One tool list:** `[tools]` in `config/mise/config.toml`. Adding a tool is
   a one-line edit. GUI apps and fonts go in `[bootstrap.packages]`
   (`brew-cask:` / `winget:` with an `os =`), only when mise has no backend.
+  Claude Code's CLI is the exception: it stays on the vendor cask/winget
+  package so the terminal and VS Code extension update independently.
 - **Per-OS differences use `variants = [{ os = "..." }]` or `os =`,** never
   duplicated files. Scripts are node (`scripts/dots.mjs`), not bash and
   PowerShell pairs.
