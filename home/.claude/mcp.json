@@ -8,5 +8,9 @@
 		"command": "dbhub",
 		"args": ["--transport", "stdio", "--config=~/.doti/dbhub.toml"],
 		"env": {}
+	},
+	"capgo": {
+		"type": "http",
+		"url": "https://api.capgo.app/mcp"
 	}
 }

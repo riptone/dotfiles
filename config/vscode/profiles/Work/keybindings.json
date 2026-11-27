@@ -151,5 +151,10 @@
     {
         "key": "ctrl+shift+d",
         "command": "workbench.view.extension.bruno"
+    },
+    {
+        "key": "ctrl+b",
+        "command": "-markdown.editor.cursorLeft",
+        "when": "false"
     }
 ]

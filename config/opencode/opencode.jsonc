@@ -203,6 +203,24 @@
 					"--config=~/.doti/dbhub.toml"
 				],
 				"disabled": true
+			},
+			// Capgo hosted MCP (OAuth sign-in on first use). Same entry as home/.claude/mcp.json.
+			// Off by default: flip `disabled` here or use /mcps.
+			"capgo": {
+				"type": "remote",
+				"url": "https://api.capgo.app/mcp",
+				"disabled": true
+			},
+			// Taiga UI docs (components, examples, migrations). Pin a docs version with
+			// `--version v4` in the args if a project stays on an older major.
+			"taiga-ui": {
+				"type": "local",
+				"command": [
+					"npx",
+					"-y",
+					"@taiga-ui/mcp@latest",
+					"--source-url=https://taiga-ui.dev/llms-full.txt"
+				]
 			}
 		}
 	},
@@ -228,6 +246,9 @@
 			"description": "Fix bugs in current context"
 		}
 	},
+	"keybinds": {
+		"command_list": "ctrl+l"
+	},
 	"compaction": {
 		"auto": true,
 		// DCP prunes tool output first; this only bounds what native compaction
@@ -236,21 +257,8 @@
 			"tokens": 15000
 		}
 	},
-	"formatter": {
-		"biome": {
-			"command": ["npx", "--yes", "@biomejs/biome@1.9.4", "format", "--write"],
-			"extensions": [
-				".js",
-				".jsx",
-				".ts",
-				".tsx",
-				".css",
-				".json",
-				".jsonc",
-				".astro"
-			]
-		}
-	},
+	// Sem override do biome: o built-in do opencode só formata quando o projeto tem biome.json.
+	// O override antigo corria sempre (e sem $FILE, o repo inteiro), estragando repos que usam vp/oxfmt.
 	// V2: `policies` is top level (was experimental.policies).
 	// Empty on purpose: the old `provider.use` deny on `openai*` also blocked the
 	// ChatGPT/Codex subscription login, which bills the plan, not per token.
